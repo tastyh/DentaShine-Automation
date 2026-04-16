@@ -1,0 +1,25 @@
+name: Blogger Daily Automation
+
+on:
+  schedule:
+    - cron: '0 8 * * *'  # الساعة 8 صباحاً
+    - cron: '0 20 * * *' # الساعة 8 مساءً
+  workflow_dispatch: # هذا الزر الذي سيظهر لك للتشغيل اليدوي
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+      - run: pip install requests google-generativeai
+      - name: Run Script
+        env:
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          BLOG_ID: ${{ secrets.BLOG_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python publish_to_blogger.py
